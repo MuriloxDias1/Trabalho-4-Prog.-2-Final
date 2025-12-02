@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.uenp.frota.controller.MainController">
+    <top>
+        <MenuBar>
+            <Menu text="Sistema">
+                <MenuItem text="Sair" onAction="#handleSair" />
+            </Menu>
+            <Menu text="Ajuda">
+                <MenuItem text="Sobre" />
+            </Menu>
+        </MenuBar>
+    </top>
+    
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <!-- Tab Veículos -->
+            <Tab text="Veículos" fx:id="tabVeiculos">
+                <VBox spacing="10" padding="10">
+                    <Label text="Cadastro de Veículos" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                    
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Placa:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                        <TextField fx:id="txtPlaca" GridPane.rowIndex="0" GridPane.columnIndex="1" promptText="ABC-1234" />
+                        
+                        <Label text="Marca:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                        <TextField fx:id="txtMarca" GridPane.rowIndex="1" GridPane.columnIndex="1" promptText="Ex: Ford" />
+                        
+                        <Label text="Modelo:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                        <TextField fx:id="txtModelo" GridPane.rowIndex="2" GridPane.columnIndex="1" promptText="Ex: Fiesta" />
+                        
+                        <Button text="Cadastrar" onAction="#handleCadastrarVeiculo" GridPane.rowIndex="3" GridPane.columnIndex="1" 
+                                style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+                    </GridPane>
+                    
+                    <Separator />
+                    
+                    <Label text="Veículos Cadastrados" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+                    <TableView fx:id="tabelaVeiculos" prefHeight="200">
+                        <columns>
+                            <TableColumn text="Placa" fx:id="colPlaca" prefWidth="100" />
+                            <TableColumn text="Marca" fx:id="colMarca" prefWidth="150" />
+                            <TableColumn text="Modelo" fx:id="colModelo" prefWidth="150" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            
+            <!-- Tab Motoristas -->
+            <Tab text="Motoristas" fx:id="tabMotoristas">
+                <VBox spacing="10" padding="10">
+                    <Label text="Cadastro de Motoristas" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                    
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="CNH:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                        <TextField fx:id="txtCnh" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                        
+                        <Label text="Nome:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                        <TextField fx:id="txtNomeMotorista" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                        
+                        <Label text="Endereço:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                        <TextField fx:id="txtEndereco" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                        
+                        <Label text="Setor:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                        <TextField fx:id="txtSetor" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+                        
+                        <Button text="Cadastrar" onAction="#handleCadastrarMotorista" GridPane.rowIndex="4" GridPane.columnIndex="1" 
+                                style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+                    </GridPane>
+                    
+                    <Separator />
+                    
+                    <Label text="Motoristas Cadastrados" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+                    <TableView fx:id="tabelaMotoristas" prefHeight="200">
+                        <columns>
+                            <TableColumn text="CNH" fx:id="colCnh" prefWidth="100" />
+                            <TableColumn text="Nome" fx:id="colNomeMotorista" prefWidth="200" />
+                            <TableColumn text="Setor" fx:id="colSetor" prefWidth="150" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            
+            <!-- Tab Empréstimos -->
+            <Tab text="Empréstimos" fx:id="tabEmprestimos">
+                <VBox spacing="10" padding="10">
+                    <Label text="Registro de Empréstimos" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                    
+                    <HBox spacing="10">
+                        <VBox spacing="5">
+                            <Label text="Veículo:" />
+                            <ComboBox fx:id="cbVeiculos" prefWidth="200" />
+                        </VBox>
+                        
+                        <VBox spacing="5">
+                            <Label text="Motorista:" />
+                            <ComboBox fx:id="cbMotoristas" prefWidth="250" />
+                        </VBox>
+                        
+                        <Button fx:id="btnRegistrarRetirada" text="Registrar Retirada" onAction="#handleRegistrarRetirada" 
+                                style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 10 20;" />
+                    </HBox>
+                    
+                    <Separator />
+                    
+                    <Label text="Empréstimos Ativos" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+                    <TableView fx:id="tabelaEmprestimosAtivos" prefHeight="150">
+                        <columns>
+                            <TableColumn text="Veículo" fx:id="colVeiculoAtivo" prefWidth="150" />
+                            <TableColumn text="Motorista" fx:id="colMotoristaAtivo" prefWidth="200" />
+                            <TableColumn text="Data Retirada" fx:id="colDataRetirada" prefWidth="150" />
+                        </columns>
+                    </TableView>
+                    
+                    <Button fx:id="btnRegistrarDevolucao" text="Registrar Devolução" onAction="#handleRegistrarDevolucao" 
+                            style="-fx-background-color: #f44336; -fx-text-fill: white;" />
+                </VBox>
+            </Tab>
+            
+            <!-- Tab Consultas -->
+            <Tab text="Consultas" fx:id="tabConsultas">
+                <VBox spacing="20" padding="10">
+                    <!-- Consulta por Data -->
+                    <VBox spacing="10">
+                        <Label text="Consultar por Data" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+                        <HBox spacing="10">
+                            <DatePicker fx:id="dpDataConsulta" />
+                            <Button text="Consultar" onAction="#handleConsultarPorData" />
+                        </HBox>
+                        <TableView fx:id="tabelaEmprestimosData" prefHeight="150">
+                            <columns>
+                                <TableColumn text="Veículo" fx:id="colVeiculoData" prefWidth="150" />
+                                <TableColumn text="Motorista" fx:id="colMotoristaData" prefWidth="200" />
+                                <TableColumn text="Data Retirada" fx:id="colDataRetiradaData" prefWidth="150" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                    
+                    <!-- Histórico por Veículo -->
+                    <VBox spacing="10">
+                        <Label text="Histórico por Veículo" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+                        <HBox spacing="10">
+                            <TextField fx:id="txtPlacaConsulta" promptText="Digite a placa" />
+                            <Button text="Consultar" onAction="#handleConsultarHistorico" />
+                        </HBox>
+                        <TableView fx:id="tabelaHistoricoVeiculo" prefHeight="150">
+                            <columns>
+                                <TableColumn text="Veículo" fx:id="colVeiculoHistorico" prefWidth="100" />
+                                <TableColumn text="Motorista" fx:id="colMotoristaHistorico" prefWidth="150" />
+                                <TableColumn text="Retirada" fx:id="colDataRetiradaHistorico" prefWidth="120" />
+                                <TableColumn text="Devolução" fx:id="colDataDevolucaoHistorico" prefWidth="120" />
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+    
+    <bottom>
+        <HBox spacing="10" padding="10" style="-fx-background-color: #f0f0f0;">
+            <Label fx:id="lblUsuarioLogado" text="Usuário: " />
+            <Label fx:id="lblStatus" text="Status: " />
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.uenp.frota.controller.LoginController">
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+            <Label text="Sistema de Frota UENP" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+            
+            <VBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 30; -fx-background-color: #f5f5f5; -fx-border-color: #ccc; -fx-border-radius: 5;">
+                <Label text="Login" />
+                <TextField fx:id="txtLogin" promptText="Digite seu login" prefWidth="200" />
+                
+                <Label text="Senha" />
+                <PasswordField fx:id="txtSenha" promptText="Digite sua senha" prefWidth="200" />
+                
+                <Label fx:id="lblMensagem" style="-fx-text-fill: red;" />
+                
+                <HBox spacing="10">
+                    <Button text="Entrar" onAction="#handleLogin" defaultButton="true" 
+                            style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 5 15;" />
+                    <Button text="Sair" onAction="#handleSair" style="-fx-padding: 5 15;" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+    <padding>
+        <Insets top="50" bottom="50" left="50" right="50" />
+    </padding>
+</BorderPane>
